@@ -24,6 +24,10 @@ class HotelClient(models.Model):
         string='Phone',
         tracking=True
     )
+    password_hash = fields.Char(
+        string='Password Hash',
+        help='Hashed password for guest user authentication'
+    )
     passport_number = fields.Char(
         string='Passport Number',
         tracking=True

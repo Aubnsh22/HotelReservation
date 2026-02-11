@@ -3,6 +3,8 @@
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 from datetime import datetime
+import random
+import string
 
 
 class HotelReservation(models.Model):
@@ -16,6 +18,14 @@ class HotelReservation(models.Model):
         required=True,
         readonly=True,
         default=lambda self: self.env['ir.sequence'].next_by_code('hotel.reservation') or 'New'
+    )
+    booking_code = fields.Char(
+        string='Booking Code',
+        required=True,
+        readonly=True,
+        default=lambda self: self._generate_booking_code(),
+        help='Unique code to track booking (8 characters)',
+        index=True
     )
     client_id = fields.Many2one(
         'hotel.client',
@@ -208,3 +218,64 @@ class HotelReservation(models.Model):
         for reservation in self:
             reservation.status = 'draft'
             reservation._update_room_status()
+
+    def _generate_booking_code(self):
+        """Generate unique 8-character booking code"""
+        while True:
+            # Generate random 8-character alphanumeric code
+            code = ''.join(random.choices(string.ascii_uppercase + string.digits, k=8))
+            # Check if code already exists
+            existing = self.env['hotel.reservation'].search([('booking_code', '=', code)], limit=1)
+            if not existing:
+                return code
+    
+    @api.model
+    def get_by_booking_code(self, booking_code):
+        """Get reservation details by booking code"""
+        reservation = self.search([('booking_code', '=', booking_code.upper())], limit=1)
+        
+        if not reservation:
+            return {
+                'success': False,
+                'error': 'Booking code not found'
+            }
+        
+        # Calculate days spent and nights left
+        today = fields.Date.today()
+        days_spent = 0
+        nights_left = 0
+        
+        if reservation.check_in <= today <= reservation.check_out:
+            # Currently staying
+            days_spent = (today - reservation.check_in).days
+            nights_left = (reservation.check_out - today).days
+            booking_status = 'active'
+        elif today < reservation.check_in:
+            # Future booking
+            nights_left = reservation.nights
+            booking_status = 'upcoming'
+        else:
+            # Past booking
+            days_spent = reservation.nights
+            booking_status = 'completed'
+        
+        return {
+            'success': True,
+            'reservation': {
+                'booking_code': reservation.booking_code,
+                'name': reservation.name,
+                'client_name': reservation.client_name,
+                'client_email': reservation.client_email,
+                'room_number': reservation.room_number,
+                'room_type': dict(reservation.room_id._fields['room_type'].selection).get(reservation.room_type),
+                'check_in': reservation.check_in.strftime('%Y-%m-%d'),
+                'check_out': reservation.check_out.strftime('%Y-%m-%d'),
+                'total_nights': reservation.nights,
+                'days_spent': days_spent,
+                'nights_left': nights_left,
+                'total_price': reservation.total_price,
+                'price_per_night': reservation.price_per_night,
+                'status': reservation.status,
+                'booking_status': booking_status
+            }
+        }

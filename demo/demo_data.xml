@@ -2,17 +2,36 @@
 <odoo>
     <data noupdate="1">
         
-        <!-- Demo Rooms -->
+        <!-- Demo Rooms for API Sync Testing -->
         <record id="hotel_room_demo_1" model="hotel.room">
-            <field name="name">Deluxe Single Room</field>
+            <field name="name">Luxury Double Room</field>
             <field name="room_number">101</field>
-            <field name="room_type">single</field>
-            <field name="price_per_night">75.00</field>
-            <field name="capacity">1</field>
+            <field name="room_type">double</field>
+            <field name="price_per_night">110.00</field>
+            <field name="capacity">2</field>
             <field name="status">available</field>
         </record>
 
         <record id="hotel_room_demo_2" model="hotel.room">
+            <field name="name">Premium Suite</field>
+            <field name="room_number">205</field>
+            <field name="room_type">suite</field>
+            <field name="price_per_night">190.00</field>
+            <field name="capacity">4</field>
+            <field name="status">available</field>
+        </record>
+
+        <record id="hotel_room_demo_3" model="hotel.room">
+            <field name="name">Cozy Single Room</field>
+            <field name="room_number">310</field>
+            <field name="room_type">single</field>
+            <field name="price_per_night">115.00</field>
+            <field name="capacity">1</field>
+            <field name="status">available</field>
+        </record>
+
+        <!-- Additional Demo Rooms -->
+        <record id="hotel_room_demo_4" model="hotel.room">
             <field name="name">Standard Double Room</field>
             <field name="room_number">102</field>
             <field name="room_type">double</field>
@@ -21,31 +40,13 @@
             <field name="status">available</field>
         </record>
 
-        <record id="hotel_room_demo_3" model="hotel.room">
-            <field name="name">Executive Suite</field>
-            <field name="room_number">201</field>
-            <field name="room_type">suite</field>
-            <field name="price_per_night">250.00</field>
-            <field name="capacity">4</field>
-            <field name="status">available</field>
-        </record>
-
-        <record id="hotel_room_demo_4" model="hotel.room">
-            <field name="name">Premium Double Room</field>
-            <field name="room_number">103</field>
-            <field name="room_type">double</field>
-            <field name="price_per_night">150.00</field>
-            <field name="capacity">2</field>
-            <field name="status">occupied</field>
-        </record>
-
         <record id="hotel_room_demo_5" model="hotel.room">
             <field name="name">Economy Single Room</field>
             <field name="room_number">104</field>
             <field name="room_type">single</field>
             <field name="price_per_night">60.00</field>
             <field name="capacity">1</field>
-            <field name="status">maintenance</field>
+            <field name="status">available</field>
         </record>
 
         <!-- Demo Clients -->
@@ -70,7 +71,8 @@
             <field name="passport_number">DE456789123</field>
         </record>
 
-        <!-- Demo Reservations -->
+        <!-- Demo Reservations (Optional - Comment out if testing API sync only) -->
+        <!-- 
         <record id="hotel_reservation_demo_1" model="hotel.reservation">
             <field name="client_id" ref="hotel_client_demo_1"/>
             <field name="room_id" ref="hotel_room_demo_4"/>
@@ -78,22 +80,7 @@
             <field name="check_out" eval="(datetime.now() + timedelta(days=2)).strftime('%Y-%m-%d')"/>
             <field name="status">confirmed</field>
         </record>
-
-        <record id="hotel_reservation_demo_2" model="hotel.reservation">
-            <field name="client_id" ref="hotel_client_demo_2"/>
-            <field name="room_id" ref="hotel_room_demo_3"/>
-            <field name="check_in" eval="(datetime.now() + timedelta(days=5)).strftime('%Y-%m-%d')"/>
-            <field name="check_out" eval="(datetime.now() + timedelta(days=10)).strftime('%Y-%m-%d')"/>
-            <field name="status">confirmed</field>
-        </record>
-
-        <record id="hotel_reservation_demo_3" model="hotel.reservation">
-            <field name="client_id" ref="hotel_client_demo_3"/>
-            <field name="room_id" ref="hotel_room_demo_1"/>
-            <field name="check_in" eval="(datetime.now() + timedelta(days=15)).strftime('%Y-%m-%d')"/>
-            <field name="check_out" eval="(datetime.now() + timedelta(days=18)).strftime('%Y-%m-%d')"/>
-            <field name="status">draft</field>
-        </record>
+        -->
 
     </data>
 </odoo>

@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Track Your Booking - Hotel Reserve</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css?v=7">
+    <link rel="stylesheet" href="css/animations.css?v=7">
+    <link rel="stylesheet" href="css/navbar.css?v=7">
+    <link rel="stylesheet" href="css/components.css?v=7">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar initial">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <div class="navbar-brand-icon">H</div>
+                <span>Hotel Reserve</span>
+            </a>
+            
+            <ul class="navbar-menu">
+                <li class="navbar-menu-item">
+                    <a href="index.html" class="navbar-menu-link">Home</a>
+                </li>
+                <li class="navbar-menu-item">
+                    <a href="about.html" class="navbar-menu-link">About</a>
+                </li>
+                <li class="navbar-menu-item">
+                    <a href="track_booking.html" class="navbar-menu-link active">Track Booking</a>
+                </li>
+                <li class="navbar-menu-item">
+                    <a href="contact.html" class="navbar-menu-link">Contact</a>
+                </li>
+            </ul>
+            
+            <button class="navbar-toggle">
+                <span class="navbar-toggle-icon"></span>
+            </button>
+        </div>
+        <div class="navbar-progress"></div>
+    </nav>
+
+    <!-- Hero Section with Search Card -->
+    <section class="hero" style="min-height: calc(100vh - 80px); padding: 80px 0; display: flex; align-items: center; justify-content: center;">
+        <div class="container" style="display: flex; justify-content: center;">
+            <div class="hero-content" style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 800px;">
+                <h1 class="hero-title animate-slide-up" style="margin-bottom: 0.75rem; text-align: center; width: 100%;">
+                    Track Your <span class="gradient-text">Reservation</span>
+                </h1>
+                <p class="hero-subtitle animate-slide-up" style="animation-delay: 0.1s; max-width: 550px; margin: 0 auto 3.5rem; font-size: 1.125rem; opacity: 0.95; text-align: center; width: 100%;">
+                    Enter your unique booking code to view reservation details and status
+                </p>
+                
+                <!-- Search Card inside Hero -->
+                <div class="booking-card animate-slide-up" style="max-width: 600px; width: 100%; margin: 0 auto; position: relative; z-index: 10; animation-delay: 0.2s; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); animation: fadeInScale 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.2s backwards;">
+                    <div style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.95)); backdrop-filter: blur(20px); padding: 3rem 2.75rem;">
+                        <form id="trackingForm" onsubmit="trackBooking(event)">
+                            <div style="text-align: center; margin-bottom: 2.5rem;">
+                                <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--color-secondary), var(--color-accent)); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; box-shadow: 0 10px 30px rgba(85, 107, 47, 0.3); animation: float 3s ease-in-out infinite;">
+                                    <i class="fas fa-search" style="font-size: 2rem; color: white;"></i>
+                                </div>
+                                <h2 style="font-family: 'Playfair Display', serif; font-size: 2rem; margin: 0 0 0.625rem; color: var(--color-primary); font-weight: 700;">
+                                    Find Your Booking
+                                </h2>
+                                <p style="color: var(--color-gray); margin: 0; font-size: 1rem; font-weight: 500;">Enter your 8-character code below</p>
+                            </div>
+                            
+                            <div style="margin-bottom: 2rem;">
+                                <label for="bookingCode" style="display: block; font-weight: 600; color: var(--color-primary); margin-bottom: 1rem; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.5px; text-align: left;">
+                                    <i class="fas fa-ticket-alt" style="margin-right: 0.625rem; color: var(--color-secondary);"></i>
+                                    Booking Code
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="bookingCode" 
+                                    class="form-control" 
+                                    placeholder="ABC12345"
+                                    maxlength="8"
+                                    required
+                                    style="width: 100%; padding: 1.25rem 1.5rem; border: 2px solid #e5e7eb; border-radius: 16px; font-size: 1.375rem; text-transform: uppercase; letter-spacing: 5px; font-weight: 700; text-align: center; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); font-family: 'Inter', monospace; background: #fafafa;"
+                                    onfocus="this.style.borderColor='var(--color-secondary)'; this.style.backgroundColor='white'; this.style.boxShadow='0 0 0 5px rgba(85, 107, 47, 0.1)'; this.style.transform='scale(1.02)';"
+                                    onblur="this.style.borderColor='#e5e7eb'; this.style.backgroundColor='#fafafa'; this.style.boxShadow='none'; this.style.transform='scale(1)';"
+                                >
+                                <small style="color: var(--color-gray); font-size: 0.8125rem; margin-top: 0.75rem; display: block; font-style: italic; text-align: center;">
+                                    <i class="fas fa-info-circle" style="margin-right: 0.375rem; opacity: 0.7;"></i>
+                                    Check your confirmation email for this code
+                                </small>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1.375rem; font-size: 1.0625rem; font-weight: 700; border-radius: 16px; background: linear-gradient(135deg, var(--color-secondary), var(--color-accent)); border: none; color: white; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 6px 20px rgba(85, 107, 47, 0.3); text-transform: uppercase; letter-spacing: 1.5px;"
+                                onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 10px 30px rgba(85, 107, 47, 0.4)';"
+                                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 6px 20px rgba(85, 107, 47, 0.3)';">
+                                <i class="fas fa-search" style="margin-right: 0.875rem;"></i>
+                                Track Booking
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Overlay -->
+    <div id="modalOverlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(12px); z-index: 9998; opacity: 0; transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);" onclick="closeModal()"></div>
+
+    <!-- Modal Container -->
+    <div id="resultsModal" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.8) rotateX(15deg); max-width: 900px; width: 90%; max-height: 85vh; overflow-y: auto; background: white; border-radius: 24px; box-shadow: 0 25px 80px rgba(0,0,0,0.3); z-index: 9999; opacity: 0; transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); perspective: 1000px;">
+        <!-- Close Button -->
+        <button onclick="closeModal()" style="position: absolute; top: 20px; right: 20px; width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(44, 62, 80, 0.1); color: var(--color-primary); font-size: 20px; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; z-index: 10;" onmouseover="this.style.background='rgba(44, 62, 80, 0.2)'; this.style.transform='rotate(90deg)'" onmouseout="this.style.background='rgba(44, 62, 80, 0.1)'; this.style.transform='rotate(0)'">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <!-- Modal Content -->
+        <div style="padding: 40px;">
+            <!-- Loading State -->
+            <div id="loadingState" style="display: none; text-align: center; padding: 3rem;">
+                <div class="spinner" style="width: 60px; height: 60px; border: 4px solid var(--color-light); border-top-color: var(--color-secondary); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 1.5rem;"></div>
+                <p style="color: var(--color-primary); font-size: 1.1rem; margin: 0; font-weight: 500;">Searching for your booking...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" style="display: none;">
+                <div style="background: #fef2f2; border: 2px solid #fca5a5; border-radius: 16px; padding: 1.5rem; color: #991b1b; text-align: center;">
+                    <i class="fas fa-exclamation-circle" style="margin-right: 0.75rem; font-size: 1.5rem;"></i>
+                    <span id="errorText" style="font-weight: 500; font-size: 1.05rem;"></span>
+                </div>
+            </div>
+
+            <!-- Booking Results -->
+            <div id="bookingResults" style="display: none;">
+                <!-- Content will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .status-confirmed {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+        }
+        
+        .status-draft {
+            background: linear-gradient(135deg, #556b2f 0%, #6b8e23 100%);
+            color: white;
+            box-shadow: 0 6px 20px rgba(85, 107, 47, 0.4);
+        }
+        
+        .status-cancelled {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+        
+        .booking-status-badge {
+            display: inline-block;
+            padding: 0.625rem 1.25rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .booking-status-upcoming {
+            background: rgba(85, 107, 47, 0.1);
+            color: var(--color-secondary);
+            border: 2px solid rgba(85, 107, 47, 0.3);
+        }
+        
+        .booking-status-active {
+            background: rgba(39, 174, 96, 0.1);
+            color: #27ae60;
+            border: 2px solid rgba(39, 174, 96, 0.3);
+        }
+        
+        .booking-status-completed {
+            background: rgba(127, 140, 141, 0.1);
+            color: #7f8c8d;
+            border: 2px solid rgba(127, 140, 141, 0.3);
+        }
+        
+        .results-card {
+            background: white;
+            border-radius: 24px;
+            padding: 3.5rem;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.08);
+            max-width: 1000px;
+            margin: 0 auto;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+        }
+        
+        .results-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--color-light);
+        }
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+        
+        .detail-card {
+            background: var(--color-light);
+            border-radius: 16px;
+            padding: 1.75rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+        
+        .detail-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+        
+        .detail-label {
+            color: var(--color-gray);
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.625rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .detail-value {
+            font-size: 1.375rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+        
+        .date-card {
+            background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+            color: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .date-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .date-item {
+            text-align: center;
+        }
+        
+        .date-label {
+            opacity: 0.95;
+            font-size: 0.875rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .date-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+
+    <script src="js/odooApi.js?v=6"></script>
+    <script>
+        async function trackBooking(event) {
+            event.preventDefault();
+            
+            const bookingCode = document.getElementById('bookingCode').value.trim().toUpperCase();
+            const loadingState = document.getElementById('loadingState');
+            const errorMessage = document.getElementById('errorMessage');
+            const bookingResults = document.getElementById('bookingResults');
+            
+            // Hide previous results
+            bookingResults.style.display = 'none';
+            errorMessage.style.display = 'none';
+            
+            // Show loading in modal
+            loadingState.style.display = 'block';
+            showModal();
+            
+            try {
+                const response = await fetch('/hotel/api/booking/lookup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        jsonrpc: '2.0',
+                        method: 'call',
+                        params: {
+                            booking_code: bookingCode
+                        }
+                    })
+                });
+                
+                const data = await response.json();
+                
+                console.log('API Response:', data);
+                
+                if (data.error) {
+                    throw new Error(data.error.data?.message || 'Failed to fetch booking');
+                }
+                
+                const result = data.result;
+                console.log('Result:', result);
+                
+                if (result && result.success) {
+                    console.log('Reservation data:', result.reservation);
+                    if (result.reservation) {
+                        loadingState.style.display = 'none';
+                        displayBooking(result.reservation);
+                    } else {
+                        showError('No reservation data received');
+                    }
+                } else {
+                    showError(result?.error || 'Booking not found');
+                }
+                
+            } catch (error) {
+                console.error('Error tracking booking:', error);
+                showError(error.message || 'An error occurred while tracking your booking');
+            }
+        }
+        
+        // Modal control functions
+        function showModal() {
+            const overlay = document.getElementById('modalOverlay');
+            const modal = document.getElementById('resultsModal');
+            
+            overlay.style.display = 'block';
+            modal.style.display = 'block';
+            
+            // Trigger animation
+            setTimeout(() => {
+                overlay.style.opacity = '1';
+                modal.style.opacity = '1';
+                modal.style.transform = 'translate(-50%, -50%) scale(1) rotateX(0deg)';
+            }, 10);
+            
+            // Prevent body scroll
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            const overlay = document.getElementById('modalOverlay');
+            const modal = document.getElementById('resultsModal');
+            const loadingState = document.getElementById('loadingState');
+            const errorMessage = document.getElementById('errorMessage');
+            const bookingResults = document.getElementById('bookingResults');
+            
+            // Animate out
+            overlay.style.opacity = '0';
+            modal.style.opacity = '0';
+            modal.style.transform = 'translate(-50%, -50%) scale(0.8) rotateX(15deg)';
+            
+            // Hide after animation
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                modal.style.display = 'none';
+                loadingState.style.display = 'none';
+                errorMessage.style.display = 'none';
+                bookingResults.style.display = 'none';
+            }, 500);
+            
+            // Restore body scroll
+            document.body.style.overflow = '';
+        }
+        
+        function showError(message) {
+            const errorMessage = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+            const loadingState = document.getElementById('loadingState');
+            const bookingResults = document.getElementById('bookingResults');
+            
+            loadingState.style.display = 'none';
+            bookingResults.style.display = 'none';
+            errorText.textContent = message;
+            errorMessage.style.display = 'block';
+            
+            showModal();
+        }
+        
+        function displayBooking(booking) {
+            const bookingResults = document.getElementById('bookingResults');
+            
+            console.log('Displaying booking:', booking);
+            
+            // Safety check
+            if (!booking) {
+                showError('Invalid booking data');
+                return;
+            }
+            
+            // Map status to badge class
+            let statusClass = 'status-draft';
+            let statusIcon = 'fa-clock';
+            let statusText = 'Pending Confirmation';
+            
+            if (booking.status === 'confirmed') {
+                statusClass = 'status-confirmed';
+                statusIcon = 'fa-check-circle';
+                statusText = 'Confirmed';
+            } else if (booking.status === 'cancelled') {
+                statusClass = 'status-cancelled';
+                statusIcon = 'fa-times-circle';
+                statusText = 'Cancelled';
+            }
+            
+            // Map booking status
+            let bookingStatusClass = 'booking-status-upcoming';
+            let bookingStatusText = 'Upcoming';
+            
+            if (booking.booking_status === 'active') {
+                bookingStatusClass = 'booking-status-active';
+                bookingStatusText = 'Currently Active';
+            } else if (booking.booking_status === 'completed') {
+                bookingStatusClass = 'booking-status-completed';
+                bookingStatusText = 'Completed';
+            }
+            
+            bookingResults.innerHTML = `
+                <div class="results-card">
+                    <div class="results-header">
+                        <div class="status-badge ${statusClass}">
+                            <i class="fas ${statusIcon}"></i>
+                            ${statusText}
+                        </div>
+                        <h2 style="font-family: 'Playfair Display', serif; font-size: 2.75rem; color: var(--color-primary); margin: 1rem 0 1.5rem;">
+                            ${booking.room_type || 'Room'} - ${booking.room_number || 'N/A'}
+                        </h2>
+                        <div class="booking-status-badge ${bookingStatusClass}">
+                            ${bookingStatusText}
+                        </div>
+                    </div>
+                    
+                    <div class="date-card">
+                        <div class="date-grid">
+                            <div class="date-item">
+                                <div class="date-label">
+                                    <i class="fas fa-calendar-check" style="margin-right: 0.5rem;"></i>
+                                    Check-in
+                                </div>
+                                <div class="date-value">
+                                    ${formatDate(booking.check_in)}
+                                </div>
+                            </div>
+                            <div class="date-item">
+                                <div class="date-label">
+                                    <i class="fas fa-calendar-times" style="margin-right: 0.5rem;"></i>
+                                    Check-out
+                                </div>
+                                <div class="date-value">
+                                    ${formatDate(booking.check_out)}
+                                </div>
+                            </div>
+                            <div class="date-item">
+                                <div class="date-label">
+                                    <i class="fas fa-moon" style="margin-right: 0.5rem;"></i>
+                                    Total Nights
+                                </div>
+                                <div class="date-value">
+                                    ${booking.total_nights}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-grid">
+                        <div class="detail-card">
+                            <div class="detail-label">
+                                <i class="fas fa-ticket-alt"></i>
+                                Booking Code
+                            </div>
+                            <div class="detail-value" style="color: var(--color-secondary); letter-spacing: 2px;">
+                                ${booking.booking_code}
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <div class="detail-label">
+                                <i class="fas fa-user"></i>
+                                Guest Name
+                            </div>
+                            <div class="detail-value">
+                                ${booking.client_name}
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <div class="detail-label">
+                                <i class="fas fa-envelope"></i>
+                                Email
+                            </div>
+                            <div class="detail-value" style="font-size: 1.1rem;">
+                                ${booking.client_email}
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <div class="detail-label">
+                                <i class="fas fa-dollar-sign"></i>
+                                Total Price
+                            </div>
+                            <div class="detail-value" style="color: var(--color-success); font-size: 1.625rem;">
+                                $${parseFloat(booking.total_price).toFixed(2)}
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <div class="detail-label">
+                                <i class="fas fa-bed"></i>
+                                Room Type
+                            </div>
+                            <div class="detail-value" style="font-size: 1.15rem;">
+                                ${booking.room_type}
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <div class="detail-label">
+                                <i class="fas fa-door-open"></i>
+                                Room Number
+                            </div>
+                            <div class="detail-value">
+                                ${booking.room_number || 'To be assigned'}
+                            </div>
+                        </div>
+                        
+                        ${booking.booking_status === 'active' ? `
+                        <div class="detail-card" style="background: linear-gradient(135deg, rgba(39, 174, 96, 0.1), rgba(34, 153, 84, 0.05)); border: 2px solid rgba(39, 174, 96, 0.2);">
+                            <div class="detail-label" style="color: var(--color-success);">
+                                <i class="fas fa-hourglass-half"></i>
+                                Days Spent / Nights Left
+                            </div>
+                            <div class="detail-value" style="color: var(--color-success);">
+                                ${booking.days_spent} / ${booking.nights_left}
+                            </div>
+                        </div>
+                        ` : ''}
+                    </div>
+                    
+                    ${booking.status === 'confirmed' ? `
+                    <div style="margin-top: 2.5rem; padding: 1.75rem; background: #ecfdf5; border: 2px solid #10b981; border-radius: 16px;">
+                        <div style="display: flex; align-items: flex-start; gap: 1.25rem;">
+                            <i class="fas fa-info-circle" style="font-size: 1.75rem; color: #10b981; margin-top: 0.25rem;"></i>
+                            <div>
+                                <div style="font-weight: 700; color: #059669; margin-bottom: 0.5rem; font-size: 1.1rem;">Your Reservation is Confirmed!</div>
+                                <div style="color: #047857; font-size: 0.95rem; line-height: 1.6;">Please bring your booking code on check-in day. We're looking forward to welcoming you!</div>
+                            </div>
+                        </div>
+                    </div>
+                    ` : booking.status === 'draft' ? `
+                    <div style="margin-top: 2.5rem; padding: 1.75rem; background: #f0f4f0; border: 2px solid var(--color-secondary); border-radius: 16px;">
+                        <div style="display: flex; align-items: flex-start; gap: 1.25rem;">
+                            <i class="fas fa-clock" style="font-size: 1.75rem; color: var(--color-secondary); margin-top: 0.25rem;"></i>
+                            <div>
+                                <div style="font-weight: 700; color: var(--color-secondary); margin-bottom: 0.5rem; font-size: 1.1rem;">Pending Confirmation</div>
+                                <div style="color: #556b2f; font-size: 0.95rem; line-height: 1.6;">We're processing your reservation. You'll receive confirmation soon via email.</div>
+                            </div>
+                        </div>
+                    </div>
+                    ` : ''}
+                    
+                    <div style="margin-top: 2.5rem; text-align: center;">
+                        <button onclick="location.reload()" style="background: var(--color-light); color: var(--color-primary); border: 2px solid var(--color-primary); padding: 0.875rem 2rem; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+                            <i class="fas fa-search" style="margin-right: 0.75rem;"></i>
+                            Track Another Booking
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            bookingResults.style.display = 'block';
+        }
+        
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+    </script>
+
+    <script src="js/navbar.js"></script>
+</body>
+</html>
